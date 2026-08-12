@@ -19,6 +19,8 @@ public class StudentModel {
     private String email;
     @NotBlank(message = "course cannot be empty")
     private String course;
+    private String role;
+    private String password;
 
     public int getId() {
         return id;
@@ -50,5 +52,21 @@ public class StudentModel {
 
     public void setCourse(String course) {
         this.course = course;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

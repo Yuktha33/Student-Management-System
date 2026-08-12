@@ -10,27 +10,24 @@ import java.util.Collection;
 import java.util.List;
 
 public class UserPrincipal implements UserDetails {
-
-
-     private Users user;
-
-    public UserPrincipal(Users user) {
-        this.user=user;
+    private StudentModel studentModel;
+    public UserPrincipal(StudentModel studentModel){
+        this.studentModel=studentModel;
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole()));
+        return List.of(new SimpleGrantedAuthority("ROLE_" + studentModel.getRole()));
     }
 
     @Override
     public @Nullable String getPassword() {
-        return user.getPassword();
+        return studentModel.getPassword();
     }
 
     @Override
     public String getUsername() {
-        return user.getUsername();
+        return studentModel.getName();
     }
 
     @Override
